@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CD Jukebox</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<svg id="sprite" width="0" height="0" aria-hidden="true"></svg>
+
+<div class="shell">
+  <aside class="side" aria-label="Main menu">
+    <a class="brand" href="#/"><span class="brand-mark" data-icon="disc"></span>CD Jukebox</a>
+    <nav class="nav">
+      <a href="#/" data-nav="home"><span data-icon="home"></span>Home</a>
+      <a href="#/albums" data-nav="albums"><span data-icon="grid"></span>All albums</a>
+      <a href="#/artists" data-nav="artists"><span data-icon="person"></span>Artists</a>
+      <a href="#/folders" data-nav="folders" class="phone-only"><span data-icon="folder"></span>Folders</a>
+    </nav>
+    <div class="side-folders">
+      <div class="side-head">
+        <h2>Your folders</h2>
+        <button class="icon-btn" data-act="new-folder" aria-label="New folder" title="New folder"><span data-icon="plus"></span></button>
+      </div>
+      <div id="side-list"></div>
+    </div>
+    <p id="lookup" class="lookup" role="status"></p>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <button class="icon-btn back" data-act="back" aria-label="Back" title="Back"><span data-icon="back"></span></button>
+      <label class="search">
+        <span data-icon="search"></span>
+        <input id="q" type="search" placeholder="Song, album, artist or disc number" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search">
+        <button class="icon-btn" id="clear" data-act="clear" aria-label="Clear search" hidden><span data-icon="x"></span></button>
+      </label>
+    </div>
+    <div id="view" class="view" tabindex="-1"></div>
+  </main>
+
+  <footer id="finder" class="finder" aria-live="polite"></footer>
+</div>
+
+<dialog id="dialog"></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script src="search.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
